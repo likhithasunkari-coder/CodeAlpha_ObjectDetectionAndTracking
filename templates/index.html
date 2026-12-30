@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionTrack HUD — Object Detection & Tracking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="hud-shell">
+    <header class="hud-header">
+      <div class="brand">
+        <span class="pulse-dot" id="statusDot"></span>
+        <div>
+          <h1>VISIONTRACK</h1>
+          <p>YOLOv8 + BYTETRACK &bull; REAL-TIME OBJECT TRACKING</p>
+        </div>
+      </div>
+
+      <div class="telemetry-strip">
+        <div class="metric">
+          <span class="metric-label">STATUS</span>
+          <span class="metric-value" id="statStatus">IDLE</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">FPS</span>
+          <span class="metric-value" id="statFps">0.0</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">OBJECTS</span>
+          <span class="metric-value accent" id="statCount">0</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <div class="viewport-card">
+        <div class="viewport-frame" id="viewportFrame">
+          <img id="videoStream" alt="Live detection feed" hidden />
+          <div class="placeholder" id="placeholder">
+            <div class="reticle"></div>
+            <p>NO VIDEO FEED ACTIVE</p>
+            <span>Start your webcam or upload an MP4 video to begin tracking</span>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <button class="btn btn-cyan" id="webcamBtn" onclick="startWebcam()">
+            Start Webcam
+          </button>
+          <label class="btn btn-outline file-label">
+            Upload Video
+            <input type="file" id="videoFile" accept="video/*" onchange="uploadVideo(event)" hidden />
+          </label>
+          <button class="btn btn-danger" id="stopBtn" onclick="stopStream()" disabled>
+            Stop
+          </button>
+        </div>
+      </div>
+
+      <aside class="log-panel">
+        <div class="panel-header">
+          <span>ACTIVE TRACKS</span>
+          <span id="sourceLabel">No source</span>
+        </div>
+        <div class="track-list" id="trackList">
+          <div class="empty-log">Waiting for detections...</div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
